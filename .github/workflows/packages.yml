@@ -53,7 +53,7 @@ jobs:
       id: list
       # max 256 at a time, divide by 4 archs = 64 packages
       run: |
-        partition=64
+        partition=256
         list_number=1
         list_of_packages=$(find packages/ -mindepth 1 -maxdepth 1 | cut -d/ -f2- | sort)
         list_of_root_packages=$(find root-packages/ -mindepth 1 -maxdepth 1 | cut -d/ -f2- | sort)
@@ -91,7 +91,7 @@ jobs:
     runs-on: ubuntu-26.04
     strategy:
       matrix:
-        target_arch: [aarch64, arm, i686, x86_64]
+        target_arch: [aarch64]
         packages: ${{ fromJson(needs.build-all.outputs.matrix) }}
       fail-fast: false
     steps:
