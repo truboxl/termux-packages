@@ -12,6 +12,8 @@ TERMUX_PKG_CONFLICTS="ncdu"
 TERMUX_PKG_AUTO_UPDATE=true
 TERMUX_PKG_UPDATE_VERSION_REGEXP='^v\K2\.\d+(\.\d+)?$'
 TERMUX_PKG_BUILD_IN_SRC=true
+TERMUX_PKG_NO_ELF_CLEANER=true
+TERMUX_PKG_API_LEVEL=26
 
 termux_step_post_get_source() {
 	local f
@@ -25,12 +27,48 @@ termux_step_post_get_source() {
 
 termux_step_pre_configure() {
 	termux_setup_zig
-	unset CFLAGS LDFLAGS
+	termux_setup_zig_android
+
+	# TODO broken zig cc for arm
+	if [[ "${TERMUX_ARCH}" == "arm" ]]; then
+		export ZIG_TARGET_NAME="arm-linux-musleabihf"
+		unset CFLAGS CXXFLAGS CPPFLAGS LDFLAGS ZIG_LIBC
+		return
+	fi
+
+	local ndk="${NDK}"
+	local usr="${ndk}/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr"
+	local crt="${usr}/lib/${TERMUX_HOST_PLATFORM}/${TERMUX_PKG_API_LEVEL}"
+
+	local p="${TERMUX_PKG_BUILDER_DIR}/build.zig.diff"
+	echo "Applying patch: $(basename "${p}")"
+	sed \
+		-e "s|@API_LEVEL@|${TERMUX_PKG_API_LEVEL}|g" \
+		-e "s|@CFLAGS@|-I${usr}/include ${CFLAGS/march=armv7-a/mcpu=cortex-a8}|g" \
+		-e "s|@CPPFLAGS@|${CPPFLAGS}|g" \
+		-e "s|@LDFLAGS@|-L${crt} ${LDFLAGS}|g" \
+		-e "s|@PREFIX@|${usr}|g" \
+		-e "s|@TRIPLE@|${TERMUX_HOST_PLATFORM}|g" \
+		"${p}" |
+		patch --silent -p1
+
+	unset CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
 }
 
 termux_step_make() {
-	ZIG_GLOBAL_CACHE_DIR="${TERMUX_PKG_CACHEDIR}/zig-global-cache" \
-		zig build --release=fast -Dstrip -Dtarget="${ZIG_TARGET_NAME}"
+	export ZIG_GLOBAL_CACHE_DIR="${TERMUX_PKG_CACHEDIR}/zig-global-cache"
+
+	if ! zig build \
+			--release=fast \
+			-Dstrip \
+			-Dcpu=baseline \
+			-Dtarget="${ZIG_TARGET_NAME}"; then
+		find . -name "config.log" | sort | xargs -i sh -c "echo {}; cat {}" || :
+
+		termux_error_exit "see above"
+	fi
+
+	unset ZIG_LIBC
 }
 
 termux_step_make_install() {
