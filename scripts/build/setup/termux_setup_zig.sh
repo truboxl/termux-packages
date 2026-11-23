@@ -1,10 +1,10 @@
 # shellcheck shell=bash disable=SC2155
 termux_setup_zig() {
-	# TODO need to figure out if zig supports android targets
+	# default zig targets
 	export ZIG_TARGET_NAME="${TERMUX_ARCH}-linux-musl"
 	case "${TERMUX_ARCH}" in
-	arm) ZIG_TARGET_NAME="arm-linux-musleabihf" ;;
-	i686) ZIG_TARGET_NAME="x86-linux-musl" ;;
+		arm) ZIG_TARGET_NAME="arm-linux-musleabihf" ;;
+		i686) ZIG_TARGET_NAME="x86-linux-musl" ;;
 	esac
 
 	if [[ -z "${TERMUX_ZIG_VERSION-}" ]]; then
@@ -91,4 +91,40 @@ termux_setup_zig() {
 	if [[ -z "$(command -v zig)" ]]; then
 		termux_error_exit "termux_setup_zig: No zig executable found!"
 	fi
+}
+
+termux_setup_zig_android() {
+	# https://github.com/ziglang/zig/issues/23906
+	# zig does not have official android support
+	export ZIG_TARGET_NAME="${TERMUX_ARCH}-linux-android"
+	case "${TERMUX_ARCH}" in
+		arm) ZIG_TARGET_NAME="arm-linux-androideabi" ;;
+		i686) ZIG_TARGET_NAME="x86-linux-android" ;;
+	esac
+
+	local ndk="${NDK}"
+	local usr="${ndk}/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr"
+	local crt="${usr}/lib/${TERMUX_HOST_PLATFORM}/${TERMUX_PKG_API_LEVEL}"
+	if [[ "${TERMUX_ON_DEVICE_BUILD}" == "true" ]]; then
+		ndk="${TERMUX_PKG_TMPDIR}/ndk"
+		usr="${ndk}/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr"
+		crt="${usr}/lib/${TERMUX_HOST_PLATFORM}/${TERMUX_PKG_API_LEVEL}"
+		local system_lib="/system/lib"
+		[[ "${TERMUX_ARCH_BITS}" == "64" ]] && system_lib+="64"
+		rm -fr "${ndk}"
+		mkdir -p "${crt}"
+		ln -fs "${TERMUX_PREFIX}/include" "${usr}/include"
+		ln -fs "${TERMUX_PREFIX}"/lib/crt*.o "${system_lib}"/lib{c,dl,m}.so "${crt}/"
+	fi
+
+	export ZIG_LIBC="${TERMUX_PKG_TMPDIR}/zig-libc.txt"
+	cat > "${ZIG_LIBC}" <<-EOF
+		include_dir=${usr}/include
+		sys_include_dir=${usr}/include/${TERMUX_HOST_PLATFORM}
+		crt_dir=${crt}
+		msvc_lib_dir=
+		kernel32_lib_dir=
+		cc_dir=${crt}
+		darwin_sdk_dir=
+	EOF
 }
