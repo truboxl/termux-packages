@@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="MIT"
 TERMUX_PKG_MAINTAINER="@termux"
 TERMUX_PKG_VERSION="11.0.0"
 _DOTNET_SDK_VERSION="11.0.100"
-TERMUX_PKG_REVISION=1
+TERMUX_PKG_REVISION=2
 TERMUX_PKG_SRCURL=git+https://github.com/dotnet/dotnet
 TERMUX_PKG_GIT_BRANCH="v${_DOTNET_SDK_VERSION}"
 TERMUX_PKG_BUILD_DEPENDS="krb5, libandroid-posix-semaphore, libicu, openssl, zlib"
@@ -16,7 +16,7 @@ TERMUX_PKG_AUTO_UPDATE=true
 # https://github.com/dotnet/runtime/issues/7335
 # linux-x86 is not officially supported but works
 # TODO linux-bionic-arm is broken
-TERMUX_PKG_EXCLUDED_ARCHES="arm"
+UTERMUX_PKG_EXCLUDED_ARCHES="arm"
 
 termux_pkg_auto_update() {
 	local api_url="https://api.github.com/repos/dotnet/core/git/refs/tags"
