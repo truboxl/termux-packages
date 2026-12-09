@@ -10,9 +10,10 @@ code-oss
 codelldb
 dart
 deno
+dotnet10.0
+dotnet11.0
 dotnet8.0
 dotnet9.0
-dotnet10.0
 electron42
 electron42-host-tools
 electron43
