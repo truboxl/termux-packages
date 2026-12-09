@@ -92,6 +92,7 @@ termux_step_configure() {
 
 	# CoreCLR on linux-bionic is arm64 and x64 only (dotnet/runtime#131115)
 	export _USE_MONO=false
+	[[ "${arch}" == "arm" ]] && _USE_MONO=true
 	[[ "${arch}" == "x86" ]] && _USE_MONO=true
 
 	if [[ "${_USE_MONO}" == "false" ]]; then
