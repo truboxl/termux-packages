@@ -76,8 +76,6 @@ termux_step_pre_configure() {
 	if [[ "$(node --version)" != "v${NODEJS_VERSION}" ]]; then
 		termux_error_exit "$(command -v node) $(node --version) != ${NODEJS_VERSION}"
 	fi
-
-	sed -e "s|BuildInParallel="true"|BuildInParallel="false"|g" -i "${TERMUX_PKG_SRCDIR}/build.proj"
 }
 
 termux_step_configure() {
@@ -211,6 +209,7 @@ termux_step_make() {
 		/p:TargetRid=linux-bionic-${arch} \
 		/p:SkipErrorOnPrebuilts=true; then
 		echo "ERROR: Build failed" >&2
+		find . -name "*.log" | sort | xargs -i bash -c "echo 'LOG: {}' && cat {}'"
 		termux_dotnet_kill
 		termux_step_post_make_install
 		termux_error_exit
