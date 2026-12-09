@@ -76,6 +76,8 @@ termux_step_pre_configure() {
 	if [[ "$(node --version)" != "v${NODEJS_VERSION}" ]]; then
 		termux_error_exit "$(command -v node) $(node --version) != ${NODEJS_VERSION}"
 	fi
+
+	sed -e "s|BuildInParallel="true"|BuildInParallel="false"|g" -i "${TERMUX_PKG_SRCDIR}/build.proj"
 }
 
 termux_step_configure() {
