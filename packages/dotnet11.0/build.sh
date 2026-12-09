@@ -209,7 +209,7 @@ termux_step_make() {
 		/p:TargetRid=linux-bionic-${arch} \
 		/p:SkipErrorOnPrebuilts=true; then
 		echo "ERROR: Build failed" >&2
-		find . -name "*.log" | sort | xargs -i bash -c "echo 'LOG: {}' && cat {}'"
+		find . -name "*.log" | sort | xargs -i bash -c "echo 'LOG: {}' && cat {}"
 		termux_dotnet_kill
 		termux_step_post_make_install
 		termux_error_exit
