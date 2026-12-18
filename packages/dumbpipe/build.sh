@@ -1,12 +1,10 @@
-TERMUX_PKG_HOMEPAGE=https://www.dumbpipe.dev/
+TERMUX_PKG_HOMEPAGE="https://www.dumbpipe.dev/"
 TERMUX_PKG_DESCRIPTION="A CLI tool to pipe data over the network, with NAT hole punching"
 TERMUX_PKG_LICENSE="Apache-2.0, MIT"
-TERMUX_PKG_LICENSE_FILE="
-LICENSE-APACHE
-LICENSE-MIT
-"
+TERMUX_PKG_LICENSE_FILE="LICENSE-APACHE, LICENSE-MIT"
 TERMUX_PKG_MAINTAINER="@termux"
 TERMUX_PKG_VERSION="0.40.4"
+TERMUX_PKG_REVISION=1
 TERMUX_PKG_SRCURL="https://github.com/n0-computer/dumbpipe/archive/refs/tags/v$TERMUX_PKG_VERSION.tar.gz"
 TERMUX_PKG_SHA256=f7fc3d4d83e96d52c53c1549c1f67a11a3dfa61cdc44d68a67dd6df116a0420f
 TERMUX_PKG_DEPENDS="resolv-conf"
@@ -17,6 +15,7 @@ termux_step_pre_configure() {
 	export CARGO_PROFILE_RELEASE_PANIC=unwind
 	termux_setup_rust
 
+	cargo update
 	cargo vendor
 	find ./vendor \
 		-mindepth 1 -maxdepth 1 -type d \
