@@ -25,6 +25,14 @@ termux_step_make_install() {
 		if [[ -z "$(command -v cargo)" ]]; then
 			termux_error_exit "cargo command is not found! Please add termux_setup_rust in package's build.sh!"
 		fi
+		if [[ "${TERMUX_CARGO_AUDITABLE}" == "true" ]]; then
+			if [[ -f Cargo.lock ]]; then
+				echo "INFO: No Cargo.lock found. Generating for cargo auditable."
+			else
+				echo "INFO: Found Cargo.lock. Updating lockfile for cargo auditable."
+			fi
+			cargo update
+		fi
 		local CARGO_DEBUG_FLAG=''
 		if [[ "$TERMUX_DEBUG_BUILD" == "true" ]]; then
 			CARGO_DEBUG_FLAG='--debug'
