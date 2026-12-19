@@ -29,9 +29,11 @@ termux_step_make_install() {
 		if [[ "$TERMUX_DEBUG_BUILD" == "true" ]]; then
 			CARGO_DEBUG_FLAG='--debug'
 		fi
+		if [[ "${TERMUX_PKG_EXTRA_CONFIGURE_ARGS}" != *"--path "* ]]; then
+			TERMUX_PKG_EXTRA_CONFIGURE_ARGS="--path . ${TERMUX_PKG_EXTRA_CONFIGURE_ARGS}"
+		fi
 		cargo install \
 			--jobs $TERMUX_PKG_MAKE_PROCESSES \
-			--path . \
 			--force \
 			--locked \
 			--no-track \
