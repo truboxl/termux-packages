@@ -25,20 +25,22 @@ termux_step_make_install() {
 		if [[ -z "$(command -v cargo)" ]]; then
 			termux_error_exit "cargo command is not found! Please add termux_setup_rust in package's build.sh!"
 		fi
-		if [[ "${TERMUX_CARGO_AUDITABLE}" == "true" ]]; then
+		local CARGO_DEBUG_FLAG=''
+		if [[ "$TERMUX_DEBUG_BUILD" == "true" ]]; then
+			CARGO_DEBUG_FLAG='--debug'
+		fi
+		if [[ "${TERMUX_PKG_EXTRA_CONFIGURE_ARGS}" == *"--path "* ]]; then
+			TERMUX_CARGO_INSTALL_UPDATE_LOCKFILE=false
+		else
+			TERMUX_PKG_EXTRA_CONFIGURE_ARGS="--path . ${TERMUX_PKG_EXTRA_CONFIGURE_ARGS}"
+		fi
+		if [[ "${TERMUX_CARGO_AUDITABLE}" == "true" && "${TERMUX_CARGO_INSTALL_UPDATE_LOCKFILE}" == "true" ]]; then
 			if [[ -f Cargo.lock ]]; then
 				echo "INFO: Found Cargo.lock. Updating lockfile for cargo auditable."
 			else
 				echo "INFO: No Cargo.lock found. Generating one for cargo auditable."
 			fi
 			cargo update
-		fi
-		local CARGO_DEBUG_FLAG=''
-		if [[ "$TERMUX_DEBUG_BUILD" == "true" ]]; then
-			CARGO_DEBUG_FLAG='--debug'
-		fi
-		if [[ "${TERMUX_PKG_EXTRA_CONFIGURE_ARGS}" != *"--path "* ]]; then
-			TERMUX_PKG_EXTRA_CONFIGURE_ARGS="--path . ${TERMUX_PKG_EXTRA_CONFIGURE_ARGS}"
 		fi
 		cargo install \
 			--jobs $TERMUX_PKG_MAKE_PROCESSES \
