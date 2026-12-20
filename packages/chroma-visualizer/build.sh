@@ -37,4 +37,6 @@ termux_step_pre_configure() {
 	echo 'cpal = { path = "./vendor/cpal" }' >> Cargo.toml
 	echo 'wgpu = { path = "./vendor/wgpu" }' >> Cargo.toml
 	echo 'wgpu-hal = { path = "./vendor/wgpu-hal" }' >> Cargo.toml
+
+	cargo update
 }
