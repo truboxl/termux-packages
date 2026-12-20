@@ -1,8 +1,9 @@
-TERMUX_PKG_HOMEPAGE=https://wasmtime.dev/
+TERMUX_PKG_HOMEPAGE="https://wasmtime.dev/"
 TERMUX_PKG_DESCRIPTION="A standalone runtime for WebAssembly"
 TERMUX_PKG_LICENSE="Apache-2.0"
 TERMUX_PKG_MAINTAINER="@termux"
 TERMUX_PKG_VERSION="51.0.2"
+TERMUX_PKG_REVISION=1
 TERMUX_PKG_SRCURL="git+https://github.com/bytecodealliance/wasmtime"
 TERMUX_PKG_GIT_BRANCH="v${TERMUX_PKG_VERSION}"
 TERMUX_PKG_BUILD_IN_SRC=true
@@ -40,9 +41,13 @@ termux_step_pre_configure() {
 }
 
 termux_step_make() {
-	cargo build --jobs "${TERMUX_PKG_MAKE_PROCESSES}" --target "${CARGO_TARGET_NAME}" --release
+	cargo build \
+		--jobs "${TERMUX_PKG_MAKE_PROCESSES}" \
+		--target "${CARGO_TARGET_NAME}" \
+		--release
 }
 
 termux_step_make_install() {
-	install -Dm755 -t "${TERMUX_PREFIX}/bin" "target/${CARGO_TARGET_NAME}/release/wasmtime"
+	install -Dm755 -t "${TERMUX_PREFIX}/bin" \
+		"target/${CARGO_TARGET_NAME}/release/wasmtime"
 }
