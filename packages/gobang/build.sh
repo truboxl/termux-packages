@@ -8,6 +8,7 @@ TERMUX_PKG_SRCURL="https://github.com/TaKO8Ki/gobang/archive/refs/tags/v$TERMUX_
 TERMUX_PKG_SHA256=923210d500f070ac862c73d1a43a10520ee8c54f6692bbce99bbd073dfa72653
 TERMUX_PKG_AUTO_UPDATE=true
 TERMUX_PKG_BUILD_IN_SRC=true
+TERMUX_CARGO_INSTALL_UPDATE_LOCKFILE=false
 
 termux_step_pre_configure() {
 	termux_setup_rust
