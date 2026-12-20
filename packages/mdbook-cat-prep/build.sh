@@ -11,7 +11,6 @@ TERMUX_PKG_SRCURL="git+https://github.com/gjk-cat/cat-prep"
 TERMUX_PKG_AUTO_UPDATE=false
 TERMUX_PKG_GIT_BRANCH=master
 TERMUX_PKG_BUILD_IN_SRC=true
-TERMUX_CARGO_INSTALL_UPDATE_LOCKFILE=false
 
 # https://github.com/termux/termux-packages/issues/16756
 TERMUX_RUST_VERSION=1.68.2
