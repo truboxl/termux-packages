@@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="CLI tool for saving complete web pages as a single HTML 
 TERMUX_PKG_LICENSE="CC0-1.0"
 TERMUX_PKG_MAINTAINER="@termux"
 TERMUX_PKG_VERSION="2.12.0"
-TERMUX_PKG_REVISION=1
+TERMUX_PKG_REVISION=2
 TERMUX_PKG_SRCURL="https://github.com/Y2Z/monolith/archive/refs/tags/v$TERMUX_PKG_VERSION.tar.gz"
 TERMUX_PKG_SHA256=57e452913097c13614ef9c76d95264571a8580f30f6d4d52e6eea70437f6dbb8
 TERMUX_PKG_AUTO_UPDATE=true
@@ -29,4 +29,6 @@ termux_step_pre_configure() {
 	local _cflags_target=CFLAGS_${CARGO_TARGET_NAME//-/_}
 	export $_cflags_target="${!_cflags_target//-Oz/}"
 	export CFLAGS="${CFLAGS//-Oz/}"
+
+	cargo update
 }
