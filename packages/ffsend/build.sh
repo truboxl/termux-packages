@@ -32,4 +32,6 @@ termux_step_pre_configure() {
 	echo "" >> Cargo.toml
 	echo '[patch.crates-io]' >> Cargo.toml
 	echo 'traitobject = { path = "./vendor/traitobject" }' >> Cargo.toml
+
+	cargo update
 }
