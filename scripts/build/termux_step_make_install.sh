@@ -29,17 +29,11 @@ termux_step_make_install() {
 		if [[ "$TERMUX_DEBUG_BUILD" == "true" ]]; then
 			CARGO_DEBUG_FLAG='--debug'
 		fi
-		if [[ "${TERMUX_PKG_EXTRA_CONFIGURE_ARGS}" == *"--path "* ]]; then
-			TERMUX_CARGO_INSTALL_UPDATE_LOCKFILE=false
-		else
+		if [[ "${TERMUX_PKG_EXTRA_CONFIGURE_ARGS}" != *"--path "* ]]; then
 			TERMUX_PKG_EXTRA_CONFIGURE_ARGS="--path . ${TERMUX_PKG_EXTRA_CONFIGURE_ARGS}"
 		fi
-		if [[ "${TERMUX_CARGO_AUDITABLE}" == "true" && "${TERMUX_CARGO_INSTALL_UPDATE_LOCKFILE}" == "true" ]]; then
-			if [[ -f Cargo.lock ]]; then
-				echo "INFO: Found Cargo.lock. Updating lockfile for cargo auditable."
-			else
-				echo "INFO: No Cargo.lock found. Generating one for cargo auditable."
-			fi
+		if [[ "${TERMUX_CARGO_AUDITABLE}" == "true" && ! -f Cargo.lock ]]; then
+			echo "INFO: No Cargo.lock found. Generating one for cargo auditable."
 			cargo update
 		fi
 		cargo install \
