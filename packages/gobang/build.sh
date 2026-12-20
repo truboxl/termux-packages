@@ -9,6 +9,9 @@ TERMUX_PKG_SHA256=923210d500f070ac862c73d1a43a10520ee8c54f6692bbce99bbd073dfa726
 TERMUX_PKG_AUTO_UPDATE=true
 TERMUX_PKG_BUILD_IN_SRC=true
 
+# https://github.com/TaKO8Ki/gobang/issues/179
+TERMUX_RUST_VERSION=1.73.0
+
 termux_step_pre_configure() {
 	termux_setup_rust
 
