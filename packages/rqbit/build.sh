@@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="A bittorrent command line client and server"
 TERMUX_PKG_LICENSE="Apache-2.0"
 TERMUX_PKG_MAINTAINER="DevGitPit <106362593+DevGitPit@users.noreply.github.com>"
 TERMUX_PKG_VERSION="9.1.0"
-TERMUX_PKG_REVISION=1
+TERMUX_PKG_REVISION=2
 TERMUX_PKG_AUTO_UPDATE=true
 TERMUX_PKG_UPDATE_TAG_TYPE="latest-release-tag"
 TERMUX_PKG_SRCURL="https://github.com/ikatson/rqbit/archive/refs/tags/v${TERMUX_PKG_VERSION}.tar.gz"
@@ -11,6 +11,9 @@ TERMUX_PKG_SHA256=5bf15132fa6f7395ea94c7428d53070aaf72f2adb9b5387c27ecd496830abf
 TERMUX_PKG_BUILD_DEPENDS="nodejs"
 TERMUX_PKG_DEPENDS="openssl"
 TERMUX_PKG_BUILD_IN_SRC=true
+TERMUX_PKG_EXTRA_CONFIGURE_ARGS="
+--path crates/rqbit
+"
 
 termux_step_pre_configure() {
 	export OPENSSL_NO_VENDOR=1
@@ -33,15 +36,6 @@ termux_step_pre_configure() {
 	echo "" >> Cargo.toml
 	echo '[patch.crates-io]' >> Cargo.toml
 	echo 'rustls-platform-verifier = { path = "./vendor/rustls-platform-verifier" }' >> Cargo.toml
-}
 
-termux_step_make_install() {
-	cargo install \
-		--jobs "$TERMUX_PKG_MAKE_PROCESSES" \
-		--path crates/rqbit \
-		--force \
-		--locked \
-		--no-track \
-		--target "$CARGO_TARGET_NAME" \
-		--root "$TERMUX_PREFIX"
+	cargo update
 }
