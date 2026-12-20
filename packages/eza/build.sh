@@ -11,7 +11,6 @@ TERMUX_PKG_DEPENDS="libgit2"
 TERMUX_PKG_BREAKS="exa"
 TERMUX_PKG_REPLACES="exa"
 TERMUX_PKG_BUILD_IN_SRC=true
-TERMUX_CARGO_INSTALL_UPDATE_LOCKFILE=false
 
 termux_step_pre_configure() {
 	termux_setup_rust
