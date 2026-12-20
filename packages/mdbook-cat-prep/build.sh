@@ -35,6 +35,9 @@ termux_step_pre_configure() {
 	for d in $CARGO_HOME/registry/src/*/mdbook-*; do
 		patch --silent -p1 -d ${d} < ${_patch} || :
 	done
+
+	local env_host=$(printf $CARGO_TARGET_NAME | tr a-z A-Z | sed s/-/_/g)
+	export CFLAGS_${env_host}+=" --target=${CARGO_TARGET_NAME}${TERMUX_PKG_API_LEVEL}"}
 }
 
 termux_step_make() {
