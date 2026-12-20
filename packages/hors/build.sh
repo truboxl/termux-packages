@@ -8,7 +8,6 @@ TERMUX_PKG_SRCURL="https://github.com/WindSoilder/hors/archive/refs/tags/v${TERM
 TERMUX_PKG_SHA256=22419b26f64a2793759d3a3616df58196897cd9227074f475aeb3e1c366296a9
 TERMUX_PKG_AUTO_UPDATE=true
 TERMUX_PKG_BUILD_IN_SRC=true
-TERMUX_CARGO_INSTALL_UPDATE_LOCKFILE=false
 
 termux_step_pre_configure() {
 	termux_setup_rust
