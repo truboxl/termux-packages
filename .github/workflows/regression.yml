@@ -7,9 +7,10 @@ on:
     - 'dev/**'
   pull_request:
     paths:
+    - '.github/workflows/regression.yml'
     - 'packages/**'
     - 'root-packages/**'
-    - 'scripts/build/setup/**'
+    - 'scripts/build/**'
     - 'x11-packages/**'
 
 permissions: {} # none
