@@ -3,6 +3,7 @@ TERMUX_PKG_DESCRIPTION="A modern replacement for ls"
 TERMUX_PKG_LICENSE="MIT"
 TERMUX_PKG_MAINTAINER="Joshua Kahn <tom@termux.dev>"
 TERMUX_PKG_VERSION="0.23.5"
+TERMUX_PKG_REVISION=1
 TERMUX_PKG_SRCURL="https://github.com/eza-community/eza/archive/refs/tags/v${TERMUX_PKG_VERSION}.tar.gz"
 TERMUX_PKG_SHA256=bbf179f2611c904014431740b559e8055276c12fcf978a7e31c271663548337f
 TERMUX_PKG_AUTO_UPDATE=true
@@ -10,6 +11,7 @@ TERMUX_PKG_DEPENDS="libgit2"
 TERMUX_PKG_BREAKS="exa"
 TERMUX_PKG_REPLACES="exa"
 TERMUX_PKG_BUILD_IN_SRC=true
+TERMUX_CARGO_INSTALL_UPDATE_LOCKFILE=false
 
 termux_step_pre_configure() {
 	termux_setup_rust
