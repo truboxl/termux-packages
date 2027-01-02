@@ -16,8 +16,8 @@ TERMUX_PKG_UPDATE_TAG_TYPE="newest-tag"
 termux_step_pre_configure() {
 	termux_setup_dotnet
 
-	# we wont be able to ship what upstream version used at
-	# any given time anyway
+	# we wont be able to ship what upstream version
+	# used at any given time anyway
 	rm -f global.json
 }
 
@@ -40,7 +40,8 @@ termux_step_make() {
 termux_step_make_install() {
 	rm -fr "${TERMUX_PREFIX}/lib/${TERMUX_PKG_NAME}"
 	mkdir -p "${TERMUX_PREFIX}/lib/${TERMUX_PKG_NAME}"
-	cp -fr "out" "${TERMUX_PREFIX}/lib/${TERMUX_PKG_NAME}"
+	cp -fr "src/CSharpLanguageServer/bin/Release/net${TERMUX_DOTNET_VERSION}/${DOTNET_TARGET_NAME}/publish" \
+		"${TERMUX_PREFIX}/lib/${TERMUX_PKG_NAME}"
 
 	#cp -r "out/publish/git-credential-manager/release_${DOTNET_TARGET_NAME}"/* "${TERMUX_PREFIX}/lib/${TERMUX_PKG_NAME}"
 	#cat >"${TERMUX_PREFIX}/bin/git-credential-manager" <<-HERE
